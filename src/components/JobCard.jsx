@@ -1,6 +1,9 @@
 import { Tag } from './Tag.jsx'
+import { useSaved } from '../context/SavedContext.jsx'
 
-export function JobCard({ job, isSaved, onToggle, onDismiss, onSelect }) {
+export function JobCard({ job, onDismiss, onSelect }) {
+  const { saved, toggle } = useSaved()
+  const isSaved = saved.has(job.id)
   return (
     <li className="card">
       <button className="x" aria-label={`Dismiss ${job.title}`} onClick={() => onDismiss(job.id)}>
@@ -16,7 +19,7 @@ export function JobCard({ job, isSaved, onToggle, onDismiss, onSelect }) {
         ))}
       </div>
       <input className="note" placeholder="Add a note…" />
-      <button className={isSaved ? 'saved' : ''} onClick={() => onToggle(job.id)}>
+      <button className={isSaved ? 'saved' : ''} onClick={() => toggle(job.id)}>
         {isSaved ? 'Saved ✓' : 'Save'}
       </button>
     </li>

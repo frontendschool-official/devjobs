@@ -2,6 +2,8 @@ import { useState, useEffect, useRef, useOptimistic, startTransition } from 'rea
 import { saveJob } from './api/serverApi.js'
 import { ApplyForm } from './components/ApplyForm.jsx'
 import { JobDetails } from './components/JobDetails.jsx'
+import { SavedPanel } from './components/SavedPanel.jsx'
+import { SavedContext } from './context/SavedContext.jsx'
 import { fetchJobs } from './api/jobsApi.js'
 import { useDebounce } from './hooks/useDebounce.js'
 import { useFetch } from './hooks/useFetch.js'
@@ -77,23 +79,26 @@ export default function App() {
   }
 
   return (
-    <Layout header={<Header title="DevJobs" savedCount={saved.size} />}>
+    <SavedContext value={{ saved, toggle }}>
+    <Layout header={<Header title="DevJobs" />}>
       <div className="toolbar">
         <input ref={searchRef} className="search" placeholder="Search title, company or city…  (press /)" value={query} onChange={(e) => setQuery(e.target.value)} />
         <label>
           <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} /> Saved only
         </label>
       </div>
+      <SavedPanel jobs={jobs} />
       {selected && <JobDetails job={selected} />}
       {data?.jobs?.[0] && <ApplyForm job={data.jobs[0]} />}
       <PostJobForm onAdd={addJob} />
       {status === 'loading' && !data && <p className="status">Loading jobs…</p>}
       {status === 'error' && <p className="status">Couldn't load jobs.</p>}
-      {data && <JobList jobs={visible} saved={saved} onToggle={toggle} onDismiss={dismiss} onSelect={setSelected} />}
+      {data && <JobList jobs={visible} onDismiss={dismiss} onSelect={setSelected} />}
       <p className="count">
         Showing {visible.length} of {jobs.length} jobs
       </p>
       {error && <p className="toast" role="alert">{error}</p>}
     </Layout>
+    </SavedContext>
   )
 }
