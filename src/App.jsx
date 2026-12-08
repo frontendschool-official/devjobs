@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useOptimistic, startTransition } from 'react'
 import { saveJob } from './api/serverApi.js'
 import { ApplyForm } from './components/ApplyForm.jsx'
+import { JobDetails } from './components/JobDetails.jsx'
 import { fetchJobs } from './api/jobsApi.js'
 import { useDebounce } from './hooks/useDebounce.js'
 import { useFetch } from './hooks/useFetch.js'
@@ -33,6 +34,7 @@ export default function App() {
   )
   const saved = new Set(optimisticIds)
   const [error, setError] = useState(null)
+  const [selected, setSelected] = useState(null)
   const [query, setQuery] = useState('')
   const debouncedQuery = useDebounce(query, 300)
   const { data, status } = useFetch(fetchJobs, debouncedQuery)
@@ -82,11 +84,12 @@ export default function App() {
           <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} /> Saved only
         </label>
       </div>
+      {selected && <JobDetails job={selected} />}
       {data?.jobs?.[0] && <ApplyForm job={data.jobs[0]} />}
       <PostJobForm onAdd={addJob} />
       {status === 'loading' && !data && <p className="status">Loading jobs…</p>}
       {status === 'error' && <p className="status">Couldn't load jobs.</p>}
-      {data && <JobList jobs={visible} saved={saved} onToggle={toggle} onDismiss={dismiss} />}
+      {data && <JobList jobs={visible} saved={saved} onToggle={toggle} onDismiss={dismiss} onSelect={setSelected} />}
       <p className="count">
         Showing {visible.length} of {jobs.length} jobs
       </p>

@@ -1,12 +1,12 @@
 import { Tag } from './Tag.jsx'
 
-export function JobCard({ job, isSaved, onToggle, onDismiss }) {
+export function JobCard({ job, isSaved, onToggle, onDismiss, onSelect }) {
   return (
     <li className="card">
       <button className="x" aria-label={`Dismiss ${job.title}`} onClick={() => onDismiss(job.id)}>
         ×
       </button>
-      <h2>{job.title}</h2>
+      <h2 onClick={() => onSelect?.(job)}>{job.title}</h2>
       <p className="meta">
         {job.company} · {job.city} · {job.salary}
       </p>

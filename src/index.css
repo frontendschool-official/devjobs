@@ -45,3 +45,10 @@ button.saved { background: #16a34a; color: #fff; }
 .ok { color: #059669; font-weight: 600; }
 .pending { display: none; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #dc2626; color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; }
+.details { background: #fff; border: 1px solid #c7d2fe; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; min-height: 112px; }
+.details h3 { margin: 0 0 8px; font-size: 17px; }
+.details p { margin: 4px 0; }
+.details.error { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+.skeleton i { display: block; height: 14px; margin: 10px 0; border-radius: 6px; background: linear-gradient(90deg, #eef2f7, #e2e8f0, #eef2f7); }
+.skeleton i:first-child { width: 40%; height: 18px; } .skeleton i:last-child { width: 65%; }
+.card h2 { cursor: pointer; } .card h2:hover { color: #4f46e5; }
