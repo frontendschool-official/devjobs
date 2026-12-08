@@ -8,11 +8,13 @@ export default function App() {
   const [saved, setSaved] = useState(new Set())
   const [query, setQuery] = useState('')
   const [savedOnly, setSavedOnly] = useState(false)
+  const [dismissed, setDismissed] = useState(new Set())
 
   // Derived on every render — not stored in state
   const q = query.trim().toLowerCase()
   const visible = jobs.filter(
     (job) =>
+      !dismissed.has(job.id) &&
       (!savedOnly || saved.has(job.id)) &&
       [job.title, job.company, job.city].some((f) => f.toLowerCase().includes(q)),
   )
@@ -25,6 +27,10 @@ export default function App() {
     })
   }
 
+  function dismiss(id) {
+    setDismissed((prev) => new Set(prev).add(id))
+  }
+
   return (
     <Layout header={<Header title="DevJobs" savedCount={saved.size} />}>
       <div className="toolbar">
@@ -33,7 +39,7 @@ export default function App() {
           <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} /> Saved only
         </label>
       </div>
-      <JobList jobs={visible} saved={saved} onToggle={toggle} />
+      <JobList jobs={visible} saved={saved} onToggle={toggle} onDismiss={dismiss} />
       <p className="count">
         Showing {visible.length} of {jobs.length} jobs
       </p>

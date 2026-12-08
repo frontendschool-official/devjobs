@@ -11,6 +11,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         vanilla: resolve(import.meta.dirname, 'demos/ep01-vanilla/index.html'),
         ep03: resolve(import.meta.dirname, 'demos/ep03/index.html'),
+        ep04: resolve(import.meta.dirname, 'demos/ep04/index.html'),
       },
     },
   },

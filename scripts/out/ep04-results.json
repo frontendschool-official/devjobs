@@ -1,0 +1,33 @@
+{
+ "zero": "0",
+ "index": {
+  "removedEls": 1,
+  "addedEls": 0,
+  "textChanges": 6,
+  "rows": [
+   {
+    "title": "React Developer",
+    "note": ""
+   },
+   {
+    "title": "UI Engineer",
+    "note": "Call recruiter"
+   }
+  ]
+ },
+ "id": {
+  "removedEls": 1,
+  "addedEls": 0,
+  "textChanges": 0,
+  "rows": [
+   {
+    "title": "React Developer",
+    "note": "Call recruiter"
+   },
+   {
+    "title": "UI Engineer",
+    "note": ""
+   }
+  ]
+ }
+}

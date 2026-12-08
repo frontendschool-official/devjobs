@@ -17,6 +17,11 @@ describe('EP 2 · components', () => {
     expect(screen.getByRole('heading').textContent).toBe('DevJobs')
     expect(screen.getByText('3 saved')).toBeTruthy()
   })
+  it('Header hides the badge when nothing is saved', () => {
+    render(<Header title="DevJobs" savedCount={0} />)
+    expect(screen.queryByText(/saved/)).toBeNull()
+    expect(document.body.textContent).not.toContain('0')
+  })
   it('Layout puts children inside <main>', () => {
     render(<Layout header={<p>top</p>}><p>inside</p></Layout>)
     expect(screen.getByText('inside').parentElement.tagName).toBe('MAIN')
