@@ -6,6 +6,16 @@ import { JobList } from './components/JobList.jsx'
 
 export default function App() {
   const [saved, setSaved] = useState(new Set())
+  const [query, setQuery] = useState('')
+  const [savedOnly, setSavedOnly] = useState(false)
+
+  // Derived on every render — not stored in state
+  const q = query.trim().toLowerCase()
+  const visible = jobs.filter(
+    (job) =>
+      (!savedOnly || saved.has(job.id)) &&
+      [job.title, job.company, job.city].some((f) => f.toLowerCase().includes(q)),
+  )
 
   function toggle(id) {
     setSaved((prev) => {
@@ -17,7 +27,16 @@ export default function App() {
 
   return (
     <Layout header={<Header title="DevJobs" savedCount={saved.size} />}>
-      <JobList jobs={jobs} saved={saved} onToggle={toggle} />
+      <div className="toolbar">
+        <input className="search" placeholder="Search title, company or city…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <label>
+          <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} /> Saved only
+        </label>
+      </div>
+      <JobList jobs={visible} saved={saved} onToggle={toggle} />
+      <p className="count">
+        Showing {visible.length} of {jobs.length} jobs
+      </p>
     </Layout>
   )
 }
