@@ -1,0 +1,28 @@
+{
+ "derivedEffect": 10,
+ "derivedFixed": 5,
+ "raceNoCleanup": {
+  "input": "react",
+  "showing": "r",
+  "arrivalOrder": [
+   "react",
+   "reac",
+   "rea",
+   "re",
+   "r"
+  ]
+ },
+ "raceFixed": {
+  "input": "react",
+  "showing": "react",
+  "arrivalOrder": [
+   "react",
+   "reac",
+   "rea",
+   "re",
+   "r"
+  ]
+ },
+ "strict_dev": "setup → cleanup → setup",
+ "strict_prod": "setup"
+}

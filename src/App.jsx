@@ -1,16 +1,31 @@
-import { useState } from 'react'
-import { jobs as seedJobs } from './data/jobs.js'
+import { useState, useEffect } from 'react'
+import { fetchJobs } from './api/jobsApi.js'
 import { Layout } from './components/Layout.jsx'
 import { Header } from './components/Header.jsx'
 import { JobList } from './components/JobList.jsx'
 import { PostJobForm } from './components/PostJobForm.jsx'
 
 export default function App() {
-  const [jobs, setJobs] = useState(seedJobs)
+  const [jobs, setJobs] = useState([])
+  const [status, setStatus] = useState('loading')
   const [saved, setSaved] = useState(new Set())
   const [query, setQuery] = useState('')
   const [savedOnly, setSavedOnly] = useState(false)
   const [dismissed, setDismissed] = useState(new Set())
+
+  // Load jobs once — with cleanup, so a fast unmount never sets stale state
+  useEffect(() => {
+    const controller = new AbortController()
+    fetchJobs('', { signal: controller.signal })
+      .then((r) => { setJobs(r.jobs); setStatus('ready') })
+      .catch((e) => { if (e.name !== 'AbortError') setStatus('error') })
+    return () => controller.abort()
+  }, [])
+
+  // Sync with an external system: the browser tab title
+  useEffect(() => {
+    document.title = saved.size > 0 ? `(${saved.size}) DevJobs` : 'DevJobs'
+  }, [saved.size])
 
   // Derived on every render — not stored in state
   const q = query.trim().toLowerCase()
@@ -46,7 +61,9 @@ export default function App() {
         </label>
       </div>
       <PostJobForm onAdd={addJob} />
-      <JobList jobs={visible} saved={saved} onToggle={toggle} onDismiss={dismiss} />
+      {status === 'loading' && <p className="status">Loading jobs…</p>}
+      {status === 'error' && <p className="status">Couldn't load jobs.</p>}
+      {status === 'ready' && <JobList jobs={visible} saved={saved} onToggle={toggle} onDismiss={dismiss} />}
       <p className="count">
         Showing {visible.length} of {jobs.length} jobs
       </p>
