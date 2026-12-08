@@ -1,14 +1,13 @@
-// Fake jobs API with network-like delay. Shorter queries are slower (like a real search
-// endpoint scanning more rows) — which makes race conditions easy to see.
-import { jobs } from '../data/jobs.js'
-
-export function fetchJobs(query = '', { signal } = {}) {
-  const delay = query ? Math.max(300, 1500 - query.length * 250) : 600
-  return new Promise((resolve, reject) => {
-    const t = setTimeout(() => {
-      const q = query.toLowerCase()
-      resolve({ query, jobs: jobs.filter((j) => `${j.title} ${j.company} ${j.city}`.toLowerCase().includes(q)) })
-    }, delay)
-    signal?.addEventListener('abort', () => { clearTimeout(t); reject(new DOMException('Aborted', 'AbortError')) })
+// Jobs API: a real HTTP request (served by Vite from public/api/jobs.json),
+// filtered here to mimic a search endpoint, with a small network-like delay.
+export async function fetchJobs(query = '', { signal } = {}) {
+  const res = await fetch(`/api/jobs.json?q=${encodeURIComponent(query)}`, { signal })
+  if (!res.ok) throw new Error(`HTTP ${res.status}`)
+  const all = await res.json()
+  await new Promise((r, j) => {
+    const t = setTimeout(r, 250)
+    signal?.addEventListener('abort', () => { clearTimeout(t); j(new DOMException('Aborted', 'AbortError')) })
   })
+  const q = query.trim().toLowerCase()
+  return { query, jobs: all.filter((j) => `${j.title} ${j.company} ${j.city}`.toLowerCase().includes(q)) }
 }

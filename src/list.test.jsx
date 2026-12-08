@@ -16,6 +16,6 @@ describe('EP 4 · lists & conditionals', () => {
   it('shows an empty state when nothing matches', async () => {
     await renderLoaded()
     fireEvent.change(screen.getByPlaceholderText(/Search/), { target: { value: 'zzz' } })
-    expect(screen.getByText('No jobs match your search.')).toBeTruthy()
+    expect(await screen.findByText('No jobs match your search.', {}, { timeout: 3000 })).toBeTruthy()
   })
 })

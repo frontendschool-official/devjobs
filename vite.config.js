@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 export default defineConfig({
   // React Compiler for the app (src/) only — the EP 7 demos compare by hand
   plugins: [react(), process.env.NO_COMPILER ? null : babel({ include: /\/src\/.*\.jsx$/, presets: [reactCompilerPreset()] })],
+  test: { setupFiles: ['./src/test-setup.js'] },
   build: {
     rollupOptions: {
       input: {
@@ -17,6 +18,7 @@ export default defineConfig({
         ep05: resolve(import.meta.dirname, 'demos/ep05/index.html'),
         ep06: resolve(import.meta.dirname, 'demos/ep06/index.html'),
         ep07: resolve(import.meta.dirname, 'demos/ep07/index.html'),
+        ep08: resolve(import.meta.dirname, 'demos/ep08/index.html'),
       },
     },
   },
