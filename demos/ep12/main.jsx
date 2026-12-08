@@ -10,7 +10,7 @@ window.__m = { requests: 0, renders: [] }
 
 function server(q, { signal } = {}) {
   window.__m.requests++
-  const ms = Math.max(120, 700 - q.length * 120)
+  const ms = Math.max(120, 900 - q.length * 180)
   return new Promise((res, rej) => {
     const t = setTimeout(() => res({ query: q, jobs: jobs.filter((j) => j.title.toLowerCase().includes(q.toLowerCase())) }), ms)
     signal?.addEventListener('abort', () => { clearTimeout(t); rej(new DOMException('Aborted', 'AbortError')) })
@@ -41,14 +41,14 @@ function Good() {
   const [picked, setPicked] = useState(null)
   const counted = (q, opts) => server(q, opts).then((r) => { window.__m.renders.push(r.query); return r })
   return <>
-    <Autocomplete fetcher={counted} onSelect={setPicked} />
+    <div className="toolbar"><Autocomplete fetcher={counted} onSelect={setPicked} /></div>
     {picked && <p id="picked" className="status">Opened: {picked.title} · {picked.company}</p>}
   </>
 }
 
 createRoot(document.getElementById('root')).render(
-  <div style={{ maxWidth: 640, margin: '40px auto', fontFamily: 'Inter, system-ui' }}>
+  <div style={{ width: 640, margin: '30px auto', zoom: 1.7, fontFamily: 'Inter, system-ui' }}>
     <h1 style={{ fontSize: 22 }}>{mode === 'naive' ? 'Naive: fetch every keystroke' : 'Debounce + abort + keyboard'}</h1>
-    <div className="toolbar">{mode === 'naive' ? <NaiveAutocomplete /> : <Good />}</div>
+    {mode === 'naive' ? <div className="toolbar"><NaiveAutocomplete /></div> : <Good />}
   </div>,
 )

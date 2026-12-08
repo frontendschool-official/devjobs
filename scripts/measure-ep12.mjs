@@ -6,7 +6,7 @@ for (const mode of ['naive', 'good']) {
   const p = await b.newPage()
   await p.goto(`http://localhost:4173/demos/ep12/?mode=${mode}`)
   await p.locator('.ac-input').click()
-  await p.locator('.ac-input').pressSequentially('react', { delay: 80 })
+  await p.locator('.ac-input').pressSequentially('react', { delay: 110 })
   await p.waitForTimeout(1500)
   const m = await p.evaluate(() => window.__m)
   const shown = await p.evaluate(() => [...document.querySelectorAll('.ac-list li')].map((l) => l.textContent))
