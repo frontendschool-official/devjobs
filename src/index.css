@@ -12,3 +12,6 @@ body { margin: 0; padding: 32px; }
 .note { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; }
 button { border: 0; border-radius: 8px; padding: 9px; font: inherit; font-weight: 600; background: #e0e7ff; color: #3730a3; cursor: pointer; }
 button.saved { background: #16a34a; color: #fff; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { background: #eef2ff; color: #4338ca; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+.footer { margin-top: 28px; text-align: center; color: #94a3b8; font-size: 13px; }

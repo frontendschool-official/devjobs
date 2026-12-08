@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { jobs } from './data/jobs.js'
-import { JobCard } from './components/JobCard.jsx'
+import { Layout } from './components/Layout.jsx'
+import { Header } from './components/Header.jsx'
+import { JobList } from './components/JobList.jsx'
 
 export default function App() {
   const [saved, setSaved] = useState(new Set())
@@ -14,16 +16,8 @@ export default function App() {
   }
 
   return (
-    <>
-      <header className="topbar">
-        <h1>DevJobs</h1>
-        <span className="badge">{saved.size} saved</span>
-      </header>
-      <ul className="jobs">
-        {jobs.map((job) => (
-          <JobCard key={job.id} job={job} isSaved={saved.has(job.id)} onToggle={toggle} />
-        ))}
-      </ul>
-    </>
+    <Layout header={<Header title="DevJobs" savedCount={saved.size} />}>
+      <JobList jobs={jobs} saved={saved} onToggle={toggle} />
+    </Layout>
   )
 }
