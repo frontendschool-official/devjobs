@@ -1,6 +1,6 @@
 # DevJobs — React 19 Crash Course (frontendschool.in)
 
-A job board for frontend roles in India, built across the 12 lessons of the **React 19 Crash Course**.
+A job board for frontend developers, built across the 12 lessons of the **React 19 Crash Course**.
 Every lesson has its own branches: `ep-NN-start` (where the lesson begins) and `ep-NN-end` (finished code).
 Company names in the data are fictional.
 
