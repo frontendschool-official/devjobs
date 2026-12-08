@@ -28,3 +28,9 @@ button.saved { background: #16a34a; color: #fff; }
 .dismiss { background: #fee2e2; color: #b91c1c; }
 .card .x { position: absolute; top: 10px; right: 12px; background: none; color: #94a3b8; font-size: 18px; padding: 2px 6px; }
 .card { position: relative; }
+.post { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 18px; display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 12px; align-items: start; }
+.post h3 { grid-column: 1 / -1; margin: 0; font-size: 18px; }
+.post label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #475569; }
+.post input { font: inherit; font-weight: 400; font-size: 14px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+.post button { align-self: end; background: #4f46e5; color: #fff; }
+.err { color: #dc2626; font-weight: 500; font-size: 12px; }

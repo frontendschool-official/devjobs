@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { jobs } from './data/jobs.js'
+import { jobs as seedJobs } from './data/jobs.js'
 import { Layout } from './components/Layout.jsx'
 import { Header } from './components/Header.jsx'
 import { JobList } from './components/JobList.jsx'
+import { PostJobForm } from './components/PostJobForm.jsx'
 
 export default function App() {
+  const [jobs, setJobs] = useState(seedJobs)
   const [saved, setSaved] = useState(new Set())
   const [query, setQuery] = useState('')
   const [savedOnly, setSavedOnly] = useState(false)
@@ -27,6 +29,10 @@ export default function App() {
     })
   }
 
+  function addJob(job) {
+    setJobs((js) => [{ ...job, id: Date.now() }, ...js])
+  }
+
   function dismiss(id) {
     setDismissed((prev) => new Set(prev).add(id))
   }
@@ -39,6 +45,7 @@ export default function App() {
           <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} /> Saved only
         </label>
       </div>
+      <PostJobForm onAdd={addJob} />
       <JobList jobs={visible} saved={saved} onToggle={toggle} onDismiss={dismiss} />
       <p className="count">
         Showing {visible.length} of {jobs.length} jobs
