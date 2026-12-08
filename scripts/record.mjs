@@ -29,7 +29,8 @@ await inject()
 const loc = (s) => page.locator(s.sel).nth(s.nth ?? 0)
 const center = async (s) => { const b = await loc(s).boundingBox(); return [b.x + b.width / 2 + (s.dx ?? 0), b.y + b.height / 2 + (s.dy ?? 0)] }
 for (const s of sc.steps) {
-  await inject()
+  if (s.do === 'reload') { if (s.name) mark(s.name); await page.reload(); await page.waitForTimeout(s.after ?? 800); await inject(); continue }
+  await inject().catch(() => {})
   if (s.do === 'wait') await page.waitForTimeout(s.ms)
   else if (s.do === 'mark') mark(s.name)
   else if (s.do === 'move') { const [x, y] = await center(s); await page.evaluate(([x, y]) => window.__move(x, y), [x, y]); await page.waitForTimeout(650); if (s.name) mark(s.name) }
