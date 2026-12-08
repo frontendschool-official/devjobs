@@ -35,7 +35,7 @@ for (const s of sc.steps) {
   else if (s.do === 'mark') mark(s.name)
   else if (s.do === 'move') { const [x, y] = await center(s); await page.evaluate(([x, y]) => window.__move(x, y), [x, y]); await page.waitForTimeout(650); if (s.name) mark(s.name) }
   else if (s.do === 'click') { const [x, y] = await center(s); await page.evaluate(([x, y]) => window.__move(x, y), [x, y]); await page.waitForTimeout(650); await page.evaluate(([x, y]) => window.__click(x, y), [x, y]); if (s.name) mark(s.name); await loc(s).click(); await page.waitForTimeout(s.after ?? 300) }
-  else if (s.do === 'type') { if (s.name) mark(s.name); await loc(s).pressSequentially(s.text, { delay: s.delay ?? 110 }); if (s.name) mark(s.name + 'End') }
+  else if (s.do === 'type') { if (s.name) mark(s.name); await loc(s).pressSequentially(s.text, { delay: s.delay ?? 110 }); if (s.name) mark(s.name + 'End'); await page.waitForTimeout(s.after ?? 200) }
   else if (s.do === 'press') { if (s.name) mark(s.name); await page.keyboard.press(s.key); await page.waitForTimeout(s.after ?? 200) }
   else if (s.do === 'eval') { if (s.name) mark(s.name); await page.evaluate(s.js) }
 }
