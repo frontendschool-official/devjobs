@@ -1,4 +1,6 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useOptimistic, startTransition } from 'react'
+import { saveJob } from './api/serverApi.js'
+import { ApplyForm } from './components/ApplyForm.jsx'
 import { fetchJobs } from './api/jobsApi.js'
 import { useDebounce } from './hooks/useDebounce.js'
 import { useFetch } from './hooks/useFetch.js'
@@ -25,7 +27,12 @@ export default function App() {
   }, [])
   // Saved IDs survive a reload (stored as an array in localStorage)
   const [savedIds, setSavedIds] = useLocalStorage('devjobs:saved', [])
-  const saved = new Set(savedIds)
+  // Optimistic copy: shows the new value instantly, falls back to savedIds when the transition ends
+  const [optimisticIds, setOptimisticIds] = useOptimistic(savedIds, (ids, id) =>
+    ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
+  )
+  const saved = new Set(optimisticIds)
+  const [error, setError] = useState(null)
   const [query, setQuery] = useState('')
   const debouncedQuery = useDebounce(query, 300)
   const { data, status } = useFetch(fetchJobs, debouncedQuery)
@@ -46,7 +53,17 @@ export default function App() {
   )
 
   function toggle(id) {
-    setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+    const willSave = !optimisticIds.includes(id)
+    startTransition(async () => {
+      setOptimisticIds(id) // instant
+      try {
+        await saveJob(id, willSave) // ~800 ms server round trip
+        setSavedIds((prev) => (willSave ? [...prev, id] : prev.filter((x) => x !== id)))
+        setError(null)
+      } catch (e) {
+        setError(e.message) // optimistic value is discarded → UI rolls back
+      }
+    })
   }
 
   function addJob(job) {
@@ -65,6 +82,7 @@ export default function App() {
           <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} /> Saved only
         </label>
       </div>
+      {data?.jobs?.[0] && <ApplyForm job={data.jobs[0]} />}
       <PostJobForm onAdd={addJob} />
       {status === 'loading' && !data && <p className="status">Loading jobs…</p>}
       {status === 'error' && <p className="status">Couldn't load jobs.</p>}
@@ -72,6 +90,7 @@ export default function App() {
       <p className="count">
         Showing {visible.length} of {jobs.length} jobs
       </p>
+      {error && <p className="toast" role="alert">{error}</p>}
     </Layout>
   )
 }

@@ -20,6 +20,7 @@ describe('EP 8 · custom hooks', () => {
     const { unmount } = render(<App />)
     await screen.findAllByText('Frontend Engineer', {}, { timeout: 3000 })
     fireEvent.click(screen.getAllByRole('button', { name: 'Save' })[0])
+    await waitFor(() => expect(localStorage.getItem('devjobs:saved')).toBe('[1]'), { timeout: 3000 })
     unmount()
     render(<App />)
     await screen.findAllByText('Frontend Engineer', {}, { timeout: 3000 })
