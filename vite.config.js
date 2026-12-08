@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import react, { reactCompilerPreset } from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
 import { resolve } from 'node:path'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  // React Compiler for the app (src/) only — the EP 7 demos compare by hand
+  plugins: [react(), process.env.NO_COMPILER ? null : babel({ include: /\/src\/.*\.jsx$/, presets: [reactCompilerPreset()] })],
   build: {
     rollupOptions: {
       input: {
@@ -14,6 +16,7 @@ export default defineConfig({
         ep04: resolve(import.meta.dirname, 'demos/ep04/index.html'),
         ep05: resolve(import.meta.dirname, 'demos/ep05/index.html'),
         ep06: resolve(import.meta.dirname, 'demos/ep06/index.html'),
+        ep07: resolve(import.meta.dirname, 'demos/ep07/index.html'),
       },
     },
   },

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { fetchJobs } from './api/jobsApi.js'
 import { Layout } from './components/Layout.jsx'
 import { Header } from './components/Header.jsx'
@@ -8,6 +8,19 @@ import { PostJobForm } from './components/PostJobForm.jsx'
 export default function App() {
   const [jobs, setJobs] = useState([])
   const [status, setStatus] = useState('loading')
+  const searchRef = useRef(null)
+
+  // Press "/" anywhere to jump to the search box — a ref gives us the DOM node
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key === '/' && document.activeElement !== searchRef.current) {
+        e.preventDefault()
+        searchRef.current.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   const [saved, setSaved] = useState(new Set())
   const [query, setQuery] = useState('')
   const [savedOnly, setSavedOnly] = useState(false)
@@ -55,7 +68,7 @@ export default function App() {
   return (
     <Layout header={<Header title="DevJobs" savedCount={saved.size} />}>
       <div className="toolbar">
-        <input className="search" placeholder="Search title, company or city…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input ref={searchRef} className="search" placeholder="Search title, company or city…  (press /)" value={query} onChange={(e) => setQuery(e.target.value)} />
         <label>
           <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} /> Saved only
         </label>

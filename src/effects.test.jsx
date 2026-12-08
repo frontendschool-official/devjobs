@@ -17,3 +17,12 @@ describe('EP 6 · effects', () => {
     expect(document.title).toBe('(1) DevJobs')
   })
 })
+
+describe('EP 7 · refs', () => {
+  it('pressing / focuses the search box', async () => {
+    render(<App />)
+    await screen.findByText('Frontend Engineer', {}, { timeout: 3000 })
+    fireEvent.keyDown(window, { key: '/' })
+    expect(document.activeElement).toBe(screen.getByPlaceholderText(/Search/))
+  })
+})
