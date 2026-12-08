@@ -80,25 +80,25 @@ export default function App() {
 
   return (
     <SavedContext value={{ saved, toggle }}>
-    <Layout header={<Header title="DevJobs" />}>
-      <div className="toolbar">
-        <input ref={searchRef} className="search" placeholder="Search title, company or city…  (press /)" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <label>
-          <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} /> Saved only
-        </label>
-      </div>
-      <SavedPanel jobs={jobs} />
-      {selected && <JobDetails job={selected} />}
-      {data?.jobs?.[0] && <ApplyForm job={data.jobs[0]} />}
-      <PostJobForm onAdd={addJob} />
-      {status === 'loading' && !data && <p className="status">Loading jobs…</p>}
-      {status === 'error' && <p className="status">Couldn't load jobs.</p>}
-      {data && <JobList jobs={visible} onDismiss={dismiss} onSelect={setSelected} />}
-      <p className="count">
-        Showing {visible.length} of {jobs.length} jobs
-      </p>
-      {error && <p className="toast" role="alert">{error}</p>}
-    </Layout>
+      <Layout header={<Header title="DevJobs" />}>
+        <div className="toolbar">
+          <input ref={searchRef} className="search" placeholder="Search title, company or city…  (press /)" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <label>
+            <input type="checkbox" checked={savedOnly} onChange={(e) => setSavedOnly(e.target.checked)} /> Saved only
+          </label>
+        </div>
+        <SavedPanel jobs={jobs} />
+        {selected && <JobDetails job={selected} />}
+        {data?.jobs?.[0] && <ApplyForm job={data.jobs[0]} />}
+        <PostJobForm onAdd={addJob} />
+        {status === 'loading' && !data && <p className="status">Loading jobs…</p>}
+        {status === 'error' && <p className="status">Couldn't load jobs.</p>}
+        {data && <JobList jobs={visible} onDismiss={dismiss} onSelect={setSelected} />}
+        <p className="count">
+          Showing {visible.length} of {jobs.length} jobs
+        </p>
+        {error && <p className="toast" role="alert">{error}</p>}
+      </Layout>
     </SavedContext>
   )
 }
