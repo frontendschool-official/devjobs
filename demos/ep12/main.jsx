@@ -47,7 +47,7 @@ function Good() {
 }
 
 createRoot(document.getElementById('root')).render(
-  <div style={{ width: 640, margin: '30px auto', zoom: 1.7, fontFamily: 'Inter, system-ui' }}>
+  <div style={{ width: 640, margin: '30px auto', zoom: 1.5, fontFamily: 'Inter, system-ui' }}>
     <h1 style={{ fontSize: 22 }}>{mode === 'naive' ? 'Naive: fetch every keystroke' : 'Debounce + abort + keyboard'}</h1>
     {mode === 'naive' ? <div className="toolbar"><NaiveAutocomplete /></div> : <Good />}
   </div>,
