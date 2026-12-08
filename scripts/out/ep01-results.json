@@ -1,0 +1,26 @@
+{
+  "vanilla": {
+    "totalNodes": 34,
+    "recreated": 34,
+    "netChanged": 0,
+    "records": 1,
+    "added": 4,
+    "removed": 4,
+    "text": 0,
+    "attrs": 0,
+    "noteAfter": "",
+    "badge": "1 saved"
+  },
+  "react": {
+    "totalNodes": 34,
+    "recreated": 0,
+    "netChanged": 2,
+    "records": 15,
+    "added": 0,
+    "removed": 0,
+    "text": 2,
+    "attrs": 13,
+    "noteAfter": "Apply by Friday",
+    "badge": "1 saved"
+  }
+}
