@@ -3,6 +3,7 @@ import { saveJob } from './api/serverApi.js'
 import { ApplyForm } from './components/ApplyForm.jsx'
 import { JobDetails } from './components/JobDetails.jsx'
 import { SavedPanel } from './components/SavedPanel.jsx'
+import { Autocomplete } from './components/Autocomplete.jsx'
 import { SavedContext } from './context/SavedContext.jsx'
 import { fetchJobs } from './api/jobsApi.js'
 import { useDebounce } from './hooks/useDebounce.js'
@@ -81,6 +82,9 @@ export default function App() {
   return (
     <SavedContext value={{ saved, toggle }}>
       <Layout header={<Header title="DevJobs" />}>
+        <div className="toolbar">
+          <Autocomplete fetcher={fetchJobs} onSelect={setSelected} />
+        </div>
         <div className="toolbar">
           <input ref={searchRef} className="search" placeholder="Search title, company or city…  (press /)" value={query} onChange={(e) => setQuery(e.target.value)} />
           <label>

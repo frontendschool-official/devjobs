@@ -22,6 +22,7 @@ export default defineConfig({
         ep09: resolve(import.meta.dirname, 'demos/ep09/index.html'),
         ep10: resolve(import.meta.dirname, 'demos/ep10/index.html'),
         ep11: resolve(import.meta.dirname, 'demos/ep11/index.html'),
+        ep12: resolve(import.meta.dirname, 'demos/ep12/index.html'),
       },
     },
   },

@@ -1,0 +1,31 @@
+{
+ "naive": {
+  "requests": 5,
+  "renderedFor": [
+   "react",
+   "reac",
+   "rea",
+   "re",
+   "r"
+  ],
+  "finalShown": [
+   "results for “r”",
+   "Frontend Engineer Northwind Labs · San Francisco",
+   "React Developer Pixelpay · London",
+   "UI Engineer Cloudcart · Berlin",
+   "Senior Frontend Orbit Travel · Toronto",
+   "Junior React Dev Freshbite · Bengaluru",
+   "Frontend Intern Shiplane · Remote"
+  ]
+ },
+ "good": {
+  "requests": 1,
+  "renderedFor": [
+   "react"
+  ],
+  "finalShown": [
+   "React Developer Pixelpay · London",
+   "Junior React Dev Freshbite · Bengaluru"
+  ]
+ }
+}

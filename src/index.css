@@ -56,3 +56,11 @@ button.saved { background: #16a34a; color: #fff; }
 .saved-panel h3 { margin: 0 0 6px; font-size: 15px; color: #166534; }
 .saved-panel ul { margin: 0; padding-left: 18px; color: #14532d; }
 .saved-panel button { background: none; color: #166534; padding: 0 6px; }
+.ac { position: relative; flex: 1; }
+.ac-input { width: 100%; box-sizing: border-box; }
+.ac-list { position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 12px 30px rgba(15,23,42,.12); list-style: none; margin: 0; padding: 6px; }
+.ac-list li { padding: 9px 12px; border-radius: 8px; cursor: pointer; color: #0f172a; }
+.ac-list li.active { background: #e0f2fe; }
+.ac-list mark { background: #fde68a; color: inherit; border-radius: 3px; }
+.ac-meta { color: #64748b; font-size: 13px; }
+.ac-empty { color: #64748b; cursor: default; }
